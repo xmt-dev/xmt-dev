@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>师资团队 - 本地预览</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0b; --card: #1a1a1e; --border: #2a2a30;
+      --text: #e8e8ea; --muted: #9a9aa3; --accent: #c9a962;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .badge { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; border-radius: 4px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .preview { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--card); position: sticky; top: 1rem; }
+    .preview img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .preview .info { padding: 1.25rem; background: linear-gradient(transparent, #000); margin-top: -80px; position: relative; }
+    .preview h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .preview p { font-size: 0.9rem; color: var(--muted); margin: 0.25rem 0; }
+    .preview .label { color: var(--accent); }
+    .actions { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn { padding: 0.6rem 1.2rem; border-radius: 8px; border: none; cursor: pointer; font: inherit; font-weight: 500; }
+    .btn-primary { background: var(--accent); color: #0a0a0b; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    @media (max-width: 600px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .cell { aspect-ratio: 1; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; padding: 0; background: var(--card); position: relative; }
+    .cell img { width: 100%; height: 100%; object-fit: cover; }
+    .cell span { position: absolute; bottom: 0; left: 0; right: 0; font-size: 11px; text-align: center; background: rgba(0,0,0,.7); padding: 4px; }
+    .cell.active { border-color: var(--accent); transform: scale(1.02); }
+    .cell.empty { border: 1px dashed var(--border); cursor: default; }
+    .fab { position: fixed; right: 1.5rem; bottom: 1.5rem; background: var(--accent); color: #0a0a0b; border: none; padding: 0.85rem 1.25rem; border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
+    .modal.open { display: flex; }
+    .modal-box { background: #141416; border: 1px solid var(--border); border-radius: 8px; max-width: 480px; width: 100%; padding: 1.5rem; }
+    .modal-box h3 { margin-bottom: 0.5rem; }
+    .modal-box p { color: var(--muted); font-size: 14px; margin-bottom: 1rem; }
+    .modal-box input, .modal-box textarea { width: 100%; margin: 0.5rem 0 1rem; padding: 0.6rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font: inherit; }
+    .detail { display: none; }
+    .detail.show { display: block; }
+    .list-view.hide { display: none; }
+    .back { color: var(--muted); cursor: pointer; margin-bottom: 1rem; display: inline-block; }
+    .detail-hero { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .detail-hero img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; }
+    .section { margin-bottom: 2rem; }
+    .section h2 { font-size: 1.1rem; border-left: 3px solid var(--accent); padding-left: 0.75rem; margin-bottom: 1rem; }
+    .section p { color: var(--muted); line-height: 1.8; }
+    .notice { background: #1a2412; border: 1px solid #3a4a2a; color: #a8c878; padding: 12px 16px; border-radius: 8px; margin-bottom: 1.5rem; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" id="logo">师资团队</a>
+    <span class="badge">本地静态预览 · 示例数据</span>
+  </header>
+
+  <main>
+    <div class="notice">
+      这是无需 Node.js 的本地预览页。完整 React 版需安装 Node 后运行 <code>npm run dev</code>。
+      当前地址：<strong id="current-url"></strong>
+    </div>
+
+    <div id="list-view" class="list-view">
+      <h1>师资团队</h1>
+      <p class="sub">专业导师，助力艺术留学 · 将鼠标移至右侧导师预览信息</p>
+      <div class="layout">
+        <div class="preview" id="preview-panel">
+          <img id="preview-img" src="" alt="" />
+          <div class="info">
+            <h2 id="preview-name"></h2>
+            <p><span class="label">院校</span> <span id="preview-school"></span></p>
+            <p><span class="label">专业</span> <span id="preview-major"></span></p>
+            <p><span class="label">主要成就</span> <span id="preview-highlight"></span></p>
+            <div class="actions">
+              <button class="btn btn-ghost" id="btn-detail">了解 TA</button>
+              <button class="btn btn-primary" id="btn-ask">向 TA 提问</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <div id="detail-view" class="detail">
+      <span class="back" id="back-list">← 返回列表</span>
+      <div class="detail-hero">
+        <img id="detail-img" src="" alt="" />
+        <div>
+          <h1 id="detail-name"></h1>
+          <p class="sub" id="detail-meta"></p>
+          <p id="detail-highlight" style="margin:1rem 0;color:var(--muted)"></p>
+          <button class="btn btn-primary" id="btn-ask-detail">向 TA 提问</button>
+        </div>
+      </div>
+      <div class="section"><h2>导师简介</h2><p id="detail-bio"></p></div>
+      <div class="section"><h2>学生录取院校</h2><p id="detail-schools"></p></div>
+    </div>
+  </main>
+
+  <button class="fab" id="fab">在线咨询</button>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3>在线咨询</h3>
+      <p id="modal-line">专业顾问为您服务，不会打扰导师本人</p>
+      <input placeholder="姓名" />
+      <input placeholder="手机" type="tel" />
+      <textarea rows="3" placeholder="留言"></textarea>
+      <div class="actions">
+        <button class="btn btn-ghost" id="modal-close">关闭</button>
+        <button class="btn btn-primary" onclick="alert('预览模式：已模拟提交')">提交咨询</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENTORS = [
+      { id: '1', name: '丁老师', school: '伦敦艺术大学 坎伯韦尔艺术学院', major: '设计与制造', highlight: '曾任职腾讯旗下潮流品牌产品设计师', bio: '多年艺术留学辅导经验，擅长作品集与申请规划。', schools: '帕森斯设计学院、皇家艺术学院', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80' },
+      { id: '2', name: '尹老师', school: '马兰戈尼学院', major: '男装设计', highlight: '曾为艺人设计红毯礼服', bio: '在米兰马兰戈尼学院学习女装与男装设计，拥有六年以上教学经验。', schools: '中央圣马丁、帕森斯', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80' },
+      { id: '3', name: '王老师', school: '罗德岛设计学院', major: '插画', highlight: '多次指导学生斩获 TOP3 录取', bio: '专注插画与视觉叙事方向作品集辅导。', schools: 'RISD、SVA', img: 'https://images.unsplash.com/photo-1594744803329-e58b31de8f5b?w=600&q=80' },
+      { id: '4', name: '李老师', school: '帕森斯设计学院', major: '服装设计', highlight: '10年行业与教学经验', bio: '擅长将创意转化为完整系列作品集。', schools: 'FIT、Parsons', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80' },
+      { id: '5', name: '张老师', school: '伦敦艺术大学', major: '平面设计', highlight: '前4A广告公司艺术指导', bio: '平面与品牌方向申请专家。', schools: 'UAL、Goldsmiths', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80' },
+      { id: '6', name: '陈老师', school: '普瑞特学院', major: '室内设计', highlight: '多位学生获全额奖学金', bio: '空间设计与展示方向辅导。', schools: 'Pratt、SCI-Arc', img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80' },
+    ];
+    while (MENTORS.length < 12) MENTORS.push({ ...MENTORS[MENTORS.length % 6], id: String(MENTORS.length + 1) });
+
+    let active = MENTORS[0];
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+
+    document.getElementById('current-url').textContent = location.href;
+
+    function setPreview(m) {
+      active = m;
+      document.getElementById('preview-img').src = m.img;
+      document.getElementById('preview-name').textContent = m.name;
+      document.getElementById('preview-school').textContent = m.school;
+      document.getElementById('preview-major').textContent = m.major;
+      document.getElementById('preview-highlight').textContent = m.highlight;
+      document.querySelectorAll('.cell').forEach((el, i) => el.classList.toggle('active', MENTORS[i]?.id === m.id));
+    }
+
+    MENTORS.slice(0, 12).forEach((m, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'cell' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<img src="${m.img}" alt=""/><span>${m.name}</span>`;
+      btn.onmouseenter = btn.onfocus = () => setPreview(m);
+      btn.onclick = () => setPreview(m);
+      grid.appendChild(btn);
+    });
+    setPreview(MENTORS[0]);
+
+    function openModal(name) {
+      document.getElementById('modal-line').textContent = name
+        ? `您正在咨询：${name}（顾问将了解您的意向，不会打扰导师本人）`
+        : '欢迎在线咨询，顾问将为您匹配导师。';
+      modal.classList.add('open');
+    }
+
+    document.getElementById('btn-ask').onclick = () => openModal(active.name);
+    document.getElementById('fab').onclick = () => openModal();
+    document.getElementById('modal-close').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+
+    document.getElementById('btn-detail').onclick = () => showDetail(active);
+    document.getElementById('back-list').onclick = () => {
+      document.getElementById('list-view').classList.remove('hide');
+      document.getElementById('detail-view').classList.remove('show');
+    };
+    document.getElementById('logo').onclick = (e) => { e.preventDefault(); document.getElementById('back-list').click(); };
+
+    function showDetail(m) {
+      document.getElementById('list-view').classList.add('hide');
+      document.getElementById('detail-view').classList.add('show');
+      document.getElementById('detail-img').src = m.img;
+      document.getElementById('detail-name').textContent = m.name;
+      document.getElementById('detail-meta').textContent = m.major + ' · ' + m.school;
+      document.getElementById('detail-highlight').textContent = m.highlight;
+      document.getElementById('detail-bio').textContent = m.bio;
+      document.getElementById('detail-schools').textContent = m.schools;
+      document.getElementById('btn-ask-detail').onclick = () => openModal(m.name);
+    }
+  </script>
+</body>
+</html>

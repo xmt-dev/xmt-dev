@@ -1,0 +1,168 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+.cv-page {
+  min-height: 100vh;
+  background: #1c1c1e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.cv-page-toolbar {
+  width: 210mm;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.cv-page-toolbar button {
+  background: #2a2a2e;
+  border: 1px solid #444;
+  color: #e8e8ea;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cv-page-toolbar button:hover {
+  border-color: #c9a962;
+  color: #c9a962;
+}
+
+.cv-sheet {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  max-width: 100%;
+  background: #fafaf8;
+  color: #1a1a1a;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  padding: 11mm 13mm 11mm;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  letter-spacing: normal;
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-header {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10mm;
+  align-items: flex-start;
+  padding-bottom: 4mm;
+  margin-bottom: 3mm;
+  border-bottom: 1.5px solid #1a1a1a;
+}
+
+.cv-avatar {
+  width: 24mm;
+  height: 24mm;
+  object-fit: cover;
+  border-radius: 2mm;
+  display: block;
+}
+
+.cv-name { margin: 0 0 1mm; font-size: 20pt; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+.cv-title { margin: 0 0 2mm; font-size: 11pt; color: #444; line-height: 1.55; }
+.cv-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1mm 5mm; font-size: 9pt; color: #555; line-height: 1.55; }
+.cv-contact li::before { content: '· '; color: #999; }
+.cv-contact li:first-child::before { content: ''; }
+
+.cv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.cv-section--summary { flex: 0 0 auto; }
+
+.cv-summary {
+  margin: 0;
+  text-align: justify;
+  color: #333;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+
+.cv-section-title {
+  margin: 0 0 2mm;
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-bottom: 0.5px solid #ccc;
+  padding-bottom: 1mm;
+  line-height: 1.55;
+}
+
+.cv-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3mm 5mm;
+}
+
+.cv-section {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cv-basics { margin: 0; }
+.cv-basic-row { margin-bottom: 1.5mm; }
+.cv-basic-row:last-child { margin-bottom: 0; }
+.cv-basic-row dt { font-size: 8pt; font-weight: 600; color: #777; letter-spacing: 0.06em; margin-bottom: 0.3mm; line-height: 1.55; }
+.cv-basic-row dd { margin: 0; color: #222; font-size: 9.5pt; line-height: 1.55; }
+
+.cv-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5mm; align-content: flex-start; }
+.cv-skills li { font-size: 8.5pt; line-height: 1.55; padding: 0.8mm 2mm; background: #eee; border-radius: 1mm; color: #333; }
+
+.cv-timeline { list-style: none; margin: 0; padding: 0; }
+.cv-timeline-item { display: grid; grid-template-columns: 22mm 1fr; gap: 2mm; margin-bottom: 2.5mm; }
+.cv-timeline-item:last-child { margin-bottom: 0; }
+.cv-period { font-size: 8.5pt; font-weight: 600; color: #666; line-height: 1.55; }
+.cv-timeline-body h4 { margin: 0 0 0.3mm; font-size: 10pt; font-weight: 600; line-height: 1.55; }
+.cv-subtitle { margin: 0 0 0.5mm; font-size: 9pt; color: #555; font-style: italic; line-height: 1.55; }
+.cv-desc { margin: 0; font-size: 9pt; color: #444; line-height: 1.55; }
+.cv-bullets { margin: 0.5mm 0 0; padding-left: 3.5mm; font-size: 9pt; color: #444; line-height: 1.55; }
+.cv-bullets li { margin-bottom: 0.3mm; }
+
+.cv-inline-list { margin: 0; font-size: 9pt; line-height: 1.55; color: #333; }
+
+.cv-portfolio { list-style: none; margin: 0; padding: 0; font-size: 9pt; line-height: 1.55; color: #333; }
+.cv-portfolio li { margin-bottom: 1.5mm; }
+.cv-portfolio li:last-child { margin-bottom: 0; }
+.cv-portfolio strong { font-weight: 600; color: #1a1a1a; }
+.cv-portfolio-desc { color: #555; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: white !important; margin: 0; }
+  .cv-page { padding: 0; background: white; }
+  .cv-page-toolbar { display: none !important; }
+  .cv-sheet {
+    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+}

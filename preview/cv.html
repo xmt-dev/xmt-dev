@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>导师简历 A4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cv-styles.css" />
+</head>
+<body class="cv-page">
+  <div class="cv-page-toolbar">
+    <span>导师简历 · 严格 A4 单页（标题固定，内容由后端同步）</span>
+    <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+
+  <article class="cv-sheet" id="cv-root"></article>
+
+  <script>
+    const TITLES = {
+      summary: '个人简历',
+      basics: '基础信息',
+      school: '毕业院校',
+      major: '专业方向',
+      teaching: '教学经验',
+      languages: '授课语种',
+      education: '教育履历',
+      skills: '专业技能',
+      work: '工作经验',
+      admitted: '学生录取院校',
+      portfolio: '导师作品集',
+    };
+
+    const DATA = {
+      avatar_url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+      name: '丁明慧',
+      title: '艺术留学导师 · 产品与设计方向',
+      phone: '138-0000-0000',
+      email: 'mentor@example.com',
+      location: '上海',
+      summary: '伦敦艺术大学坎伯韦尔艺术学院设计专业背景，曾任职腾讯旗下潮流品牌产品设计师。六年以上艺术留学辅导经验，擅长作品集规划、院校申请与面试辅导，帮助多名学生录取全球 TOP 艺术院校。',
+      basics: {
+        school: '伦敦艺术大学 · 坎伯韦尔艺术学院',
+        major: '设计与制造',
+        teaching_years: '6 年+',
+        languages: '中文 / 英文',
+      },
+      education: [
+        { period: '2012—2016', title: '伦敦艺术大学 坎伯韦尔艺术学院', subtitle: '设计与制造 本科', description: '毕业作品获学院优秀毕业设计提名。' },
+        { period: '2016—2017', title: '中央圣马丁艺术学院', subtitle: '短期研修 · 时尚产品' },
+      ],
+      work_experience: [
+        { period: '2018—2021', title: '腾讯旗下潮流品牌', subtitle: '产品设计师', bullets: ['潮流服饰与周边产品设计全流程', '品牌联名系列视觉与包装系统'] },
+        { period: '2021—至今', title: '斯芬克国际艺术教育', subtitle: '艺术留学导师', bullets: ['一对一作品集与申请规划辅导', '学生录取帕森斯、皇家艺术学院等'] },
+      ],
+      skills: ['作品集辅导', '院校申请规划', '设计思维', 'Rhino / Keyshot', 'Adobe 全家桶', '英文文书润色'],
+      admitted_schools: ['帕森斯设计学院', '皇家艺术学院', '中央圣马丁', '伦敦时装学院', '普瑞特学院', '格拉斯哥艺术学院'],
+      portfolio: [
+        { title: '潮流品牌系列产品线设计', description: '概念—量产全案' },
+        { title: '学生录取作品集案例 · 服装设计', description: '2024 季' },
+        { title: '品牌联名包装视觉系统', description: '商业落地项目' },
+        { title: '个人独立时尚系列 Lookbook', description: '毕业设计延伸' },
+      ],
+    };
+
+    function renderTimeline(items) {
+      if (!items?.length) return '';
+      return '<ul class="cv-timeline">' + items.map((item) => `
+        <li class="cv-timeline-item">
+          <span class="cv-period">${item.period}</span>
+          <div class="cv-timeline-body">
+            <h4>${item.title}</h4>
+            ${item.subtitle ? `<p class="cv-subtitle">${item.subtitle}</p>` : ''}
+            ${item.description ? `<p class="cv-desc">${item.description}</p>` : ''}
+            ${item.bullets ? `<ul class="cv-bullets">${item.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>` : ''}
+          </div>
+        </li>`).join('') + '</ul>';
+    }
+
+    const b = DATA.basics;
+    document.getElementById('cv-root').innerHTML = `
+      <header class="cv-header">
+        <div class="cv-avatar-wrap">
+          <img class="cv-avatar" src="${DATA.avatar_url}" alt="${DATA.name}" />
+        </div>
+        <div class="cv-header-text">
+          <h1 class="cv-name">${DATA.name}</h1>
+          <p class="cv-title">${DATA.title}</p>
+          <ul class="cv-contact">
+            <li>${DATA.phone}</li>
+            <li>${DATA.email}</li>
+            <li>${DATA.location}</li>
+          </ul>
+        </div>
+      </header>
+      <div class="cv-body">
+        <section class="cv-section cv-section--summary">
+          <h2 class="cv-section-title">${TITLES.summary}</h2>
+          <p class="cv-summary">${DATA.summary}</p>
+        </section>
+        <div class="cv-grid">
+          <section class="cv-section">
+            <h2 class="cv-section-title">${TITLES.basics}</h2>
+            <dl class="cv-basics">
+              <div class="cv-basic-row"><dt>${TITLES.school}</dt><dd>${b.school}</dd></div>
+              <div class="cv-basic-row"><dt>${TITLES.major}</dt><dd>${b.major}</dd></div>
+              <div class="cv-basic-row"><dt>${TITLES.teaching}</dt><dd>${b.teaching_years}</dd></div>
+              <div class="cv-basic-row"><dt>${TITLES.languages}</dt><dd>${b.languages}</dd></div>
+            </dl>
+          </section>
+          <section class="cv-section">
+            <h2 class="cv-section-title">${TITLES.education}</h2>
+            ${renderTimeline(DATA.education)}
+          </section>
+          <section class="cv-section">
+            <h2 class="cv-section-title">${TITLES.skills}</h2>
+            <ul class="cv-skills">${DATA.skills.map((s) => `<li>${s}</li>`).join('')}</ul>
+          </section>
+          <section class="cv-section">
+            <h2 class="cv-section-title">${TITLES.work}</h2>
+            ${renderTimeline(DATA.work_experience)}
+          </section>
+          <section class="cv-section cv-section--schools">
+            <h2 class="cv-section-title">${TITLES.admitted}</h2>
+            <p class="cv-inline-list">${DATA.admitted_schools.join(' · ')}</p>
+          </section>
+          <section class="cv-section cv-section--portfolio">
+            <h2 class="cv-section-title">${TITLES.portfolio}</h2>
+            <ul class="cv-portfolio">
+              ${DATA.portfolio.map((p) => `<li><strong>${p.title}</strong>${p.description ? `<span class="cv-portfolio-desc"> — ${p.description}</span>` : ''}</li>`).join('')}
+            </ul>
+          </section>
+        </div>
+      </div>`;
+  </script>
+</body>
+</html>

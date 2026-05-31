@@ -1,0 +1,43 @@
+-- Optional demo data (run after schema + admin setup + migration_cv_fields)
+
+insert into public.mentors (
+  name,
+  school,
+  major,
+  highlight,
+  bio,
+  title,
+  phone,
+  email,
+  location,
+  summary,
+  basics,
+  education,
+  work_experience,
+  projects,
+  admitted_schools,
+  portfolio,
+  is_published,
+  sort_order,
+  recommended_books
+) values (
+  '丁明慧',
+  '伦敦艺术大学 · 坎伯韦尔艺术学院',
+  '设计与制造',
+  '曾任职腾讯旗下潮流品牌产品设计师',
+  '多年艺术留学辅导经验，擅长作品集与申请规划。',
+  '艺术留学导师 · 产品与设计方向',
+  '138-0000-0000',
+  'mentor@example.com',
+  '上海',
+  '伦敦艺术大学坎伯韦尔艺术学院设计专业背景，曾任职腾讯旗下潮流品牌产品设计师。六年以上艺术留学辅导经验，擅长作品集规划、院校申请与面试辅导。',
+  '{"school":"伦敦艺术大学 · 坎伯韦尔艺术学院","major":"设计与制造","teaching_years":"6 年+","languages":"中文 / 英文"}'::jsonb,
+  '[{"period":"2012—2016","title":"伦敦艺术大学 坎伯韦尔艺术学院","subtitle":"设计与制造 本科"}]'::jsonb,
+  '[{"period":"2021—至今","title":"斯芬克国际艺术教育","subtitle":"艺术留学导师","bullets":["一对一作品集与申请规划辅导"]}]'::jsonb,
+  '[{"period":"2022","title":"潮流品牌系列产品线设计","subtitle":"概念—量产全案"}]'::jsonb,
+  '[{"name":"帕森斯设计学院","abbr":"Parsons","logo_url":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/The_New_School_logo.svg/120px-The_New_School_logo.svg.png"}]'::jsonb,
+  '[{"title":"Assistant Robotic Arm System","description":"产品设计 · 交互系统","file_url":"/portfolio/assistant-robotic-arm-system.pdf","pages":["/portfolio/assistant-robotic-arm-system/pages/page-01.jpg","/portfolio/assistant-robotic-arm-system/pages/page-02.jpg"]}]'::jsonb,
+  true,
+  1,
+  array['Fashion Matters']
+);
